@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be Mine? 💖 Create a Custom Proposal Link</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Sacramento&family=Playpen+Sans:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-rose">
+  <!-- Dynamic Background Effects -->
+  <div class="bg-effects" id="bg-effects">
+    <div class="stars"></div>
+    <div class="hearts-bg"></div>
+  </div>
+
+  <!-- 1. CREATOR MODE CONTAINER (Boyfriend creates the link) -->
+  <div id="creator-container" class="container">
+    <header class="app-header">
+      <div class="logo">💖 CupidsLink</div>
+      <h1>Create a Special Proposal</h1>
+      <p class="subtitle">Customize a sweet page to send to your special someone. When they open it, the "No" button will run away, leaving only "Yes"! 😉</p>
+    </header>
+
+    <div class="creator-grid">
+      <!-- Form Section -->
+      <section class="creator-form-panel">
+        <h2>Proposal Settings</h2>
+        <form id="proposal-form" onsubmit="event.preventDefault();">
+          
+          <div class="form-group">
+            <label for="input-your-name">Your Name</label>
+            <input type="text" id="input-your-name" placeholder="e.g. Liam" required value="Liam">
+          </div>
+
+          <div class="form-group">
+            <label for="input-her-name">Her / Their Name</label>
+            <input type="text" id="input-her-name" placeholder="e.g. Olivia" required value="Olivia">
+          </div>
+
+          <div class="form-group">
+            <label for="input-question">The Big Question</label>
+            <input type="text" id="input-question" placeholder="e.g. Will you be my girlfriend?" required value="Do you love me?">
+          </div>
+
+          <div class="form-group">
+            <label for="input-success-msg">Success Message</label>
+            <textarea id="input-success-msg" rows="3" placeholder="e.g. Yay! I knew you'd say yes! ❤️ Let's go on a date this Friday!" required>I knew it! ❤️ I love you so much! Let's go grab some ice cream together!</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Choose a Theme</label>
+            <div class="theme-selector">
+              <label class="theme-option active" data-theme="rose">
+                <input type="radio" name="theme-choice" value="rose" checked>
+                <span class="theme-preview rose-dot"></span>
+                Rose Garden
+              </label>
+              <label class="theme-option" data-theme="midnight">
+                <input type="radio" name="theme-choice" value="midnight">
+                <span class="theme-preview midnight-dot"></span>
+                Stardust
+              </label>
+              <label class="theme-option" data-theme="pastel">
+                <input type="radio" name="theme-choice" value="pastel">
+                <span class="theme-preview pastel-dot"></span>
+                Kawaii
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="select-music">Background Music Mood</label>
+            <select id="select-music" class="form-select">
+              <option value="piano" selected>🎹 Romantic Piano</option>
+              <option value="ukulele">🎵 Playful Ukulele</option>
+              <option value="lofi">🎧 Chill Lofi</option>
+              <option value="bollywood_love">💖 Bollywood Love (Tum Hi Ho)</option>
+              <option value="bollywood_unplugged">✨ Bollywood Unplugged (Sunn Raha Hai)</option>
+              <option value="none">🔇 No Music</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-bg-effect">Background Effect</label>
+            <select id="select-bg-effect" class="form-select">
+              <option value="roses" selected>🌹 Falling Roses & Petals</option>
+              <option value="hearts">💖 Floating Hearts</option>
+              <option value="stars">✨ Twinkling Stars</option>
+              <option value="balloons">🎈 Floating Balloons</option>
+              <option value="custom">📸 Custom Image Rain</option>
+            </select>
+
+            <div id="custom-bg-upload-wrap" class="custom-image-upload-wrap hidden" style="margin-top: 10px;">
+              <label for="input-custom-bg" class="btn btn-outline btn-upload">
+                <span>Upload BG Images</span>
+                <input type="file" id="input-custom-bg" accept="image/*" multiple style="display: none;">
+              </label>
+              <span id="upload-bg-status-text" class="upload-status-text">No files chosen</span>
+              <p class="upload-hint">Up to 5 images · auto-compressed for sharing</p>
+              <div id="custom-bg-previews-container" class="custom-bg-previews-container"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Polaroid Photo Image</label>
+            <div class="polaroid-image-selector">
+              <label class="photo-option active" data-photo="heart">
+                <input type="radio" name="photo-choice" value="heart" checked>
+                <span>💖 Heart</span>
+              </label>
+              <label class="photo-option" data-photo="rose">
+                <input type="radio" name="photo-choice" value="rose">
+                <span>🌹 Rose</span>
+              </label>
+              <label class="photo-option" data-photo="teddy">
+                <input type="radio" name="photo-choice" value="teddy">
+                <span>🧸 Teddy</span>
+              </label>
+              <label class="photo-option" data-photo="ring">
+                <input type="radio" name="photo-choice" value="ring">
+                <span>💍 Ring</span>
+              </label>
+              <label class="photo-option" data-photo="custom">
+                <input type="radio" name="photo-choice" value="custom">
+                <span>📸 Custom</span>
+              </label>
+            </div>
+            
+            <div id="custom-image-upload-wrap" class="custom-image-upload-wrap hidden">
+              <label for="input-custom-image" class="btn btn-outline btn-upload">
+                <span>Choose Photo</span>
+                <input type="file" id="input-custom-image" accept="image/*" style="display: none;">
+              </label>
+              <span id="upload-status-text" class="upload-status-text">No file chosen</span>
+              <div id="custom-image-preview-thumbnail" class="custom-image-preview-thumbnail hidden"></div>
+            </div>
+
+            <div id="main-image-fit-group" class="form-group hidden" style="margin-top: 15px; margin-bottom: 0;">
+              <label for="select-image-fit">Photo Fitting Style</label>
+              <select id="select-image-fit" class="form-select">
+                <option value="cover" selected>🖼️ Full Photo (Fill Slot)</option>
+                <option value="contain">🎨 Centered Graphic (Float with BG)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="generate-status" class="generate-status hidden" role="status"></div>
+
+          <button type="button" id="btn-generate" class="btn btn-primary">
+            <span class="btn-generate-label">Generate proposal link</span>
+            <svg class="icon btn-generate-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Result Box (Hidden until generated) -->
+        <div id="result-box" class="result-box hidden">
+          <h3>Link generated successfully! 🎉</h3>
+          <p class="result-info">Send this link to your partner. The full link is in the box below — make sure all of it gets copied when sharing.</p>
+          <div class="link-input-group">
+            <input type="text" id="output-url" readonly>
+            <button type="button" id="btn-copy" class="btn btn-secondary">Copy</button>
+          </div>
+          <div class="action-shortcuts">
+            <a id="btn-whatsapp" href="#" target="_blank" class="btn btn-whatsapp">
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.45 0-2.88-.38-4.13-1.11l-.3-.18l-3.07.81l.82-2.99l-.2-.32a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m-3.8 5.27c-.2-.45-.42-.46-.61-.47c-.16-.01-.35-.01-.53-.01c-.19 0-.49.07-.75.35c-.26.27-1 .98-1 2.38c0 1.4 1.02 2.76 1.16 2.96c.14.19 2 3.05 4.85 4.28c.68.29 1.21.47 1.62.6c.68.22 1.3.19 1.79.11c.54-.08 1.66-.68 1.9-1.34c.24-.66.24-1.22.17-1.34c-.07-.12-.27-.19-.57-.34c-.3-.15-1.77-.87-2.04-.97c-.27-.1-.47-.15-.67.15c-.2.3-.77.97-.94 1.17c-.17.2-.35.22-.65.07c-.3-.15-1.27-.47-2.42-1.49c-.89-.8-1.49-1.78-1.67-2.08c-.18-.3-.02-.46.13-.61c.14-.13.3-.35.45-.53c.15-.17.2-.3.3-.49c.1-.2.05-.37-.02-.52c-.07-.15-.61-1.47-.84-2.02"/></svg>
+              Share on WhatsApp
+            </a>
+            <a id="btn-preview" href="#" target="_blank" class="btn btn-outline">Preview Link</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Preview Section -->
+      <section class="creator-preview-panel">
+        <h2 style="display: flex; align-items: center; justify-content: space-between;">
+          <span>Live Preview</span>
+          <div class="preview-toggle-btns">
+            <button type="button" id="btn-preview-envelope" class="btn-preview-toggle active">Envelope</button>
+            <button type="button" id="btn-preview-polaroid" class="btn-preview-toggle">Polaroid</button>
+          </div>
+        </h2>
+        <div class="preview-viewport-wrapper">
+          <div id="preview-frame" class="preview-frame theme-rose">
+            <div class="preview-inner">
+              <!-- Envelope Mockup -->
+              <div class="envelope-mockup" id="preview-envelope-view">
+                <div class="mock-flap"></div>
+                <div class="mock-body"></div>
+                <div class="mock-letter">
+                  <div class="mock-salutation">Dear Olivia,</div>
+                  <div class="mock-question">Do you love me?</div>
+                  <div class="mock-buttons">
+                    <span class="mock-btn mock-btn-yes">Yes</span>
+                    <span class="mock-btn mock-btn-no">No</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Polaroid Mockup -->
+              <div class="polaroid-card hidden" id="preview-polaroid-view" style="transform: rotate(0deg); margin: 0; box-shadow: none;">
+                <div class="polaroid-image-container" id="preview-polaroid-image-container">
+                  <div class="love-illustration">
+                    <div class="css-heart-3d"></div>
+                  </div>
+                  <div class="sparkles-container">
+                    <span class="sparkle s1">✨</span>
+                    <span class="sparkle s2">💖</span>
+                    <span class="sparkle s3">✨</span>
+                  </div>
+                </div>
+                <div class="polaroid-caption">You & Me, Forever. 📸</div>
+              </div>
+            </div>
+            <div class="preview-banner">Interactive Preview</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Error state when link data is invalid or too large -->
+  <div id="error-container" class="container hidden">
+    <div class="error-card">
+      <div class="error-icon">💔</div>
+      <h1>Link couldn't be opened</h1>
+      <p id="error-message" class="error-message">This proposal link appears broken or incomplete.</p>
+      <ul class="error-tips">
+        <li>Ask the sender to generate a new link</li>
+        <li>Use fewer or smaller custom images when creating the link</li>
+        <li>Make sure the full link was copied — nothing cut off at the end</li>
+      </ul>
+      <a href="./" class="btn btn-primary btn-block">Create a new proposal</a>
+    </div>
+  </div>
+
+  <!-- 2. RECIPIENT MODE CONTAINER (Girlfriend opens the link) -->
+  <div id="recipient-container" class="container hidden">
+    <!-- Envelope Wrapper -->
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope-click-target" id="envelope-click-target">
+        <div class="envelope" id="main-envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-paper">
+            <div class="letter-preview-content">
+              <span class="heart-seal">❤️</span>
+              <p class="letter-hint">A message from <span class="sender-placeholder">Liam</span></p>
+            </div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-top-flap">
+            <div class="wax-seal" id="wax-seal">💖</div>
+          </div>
+        </div>
+        <p class="tap-hint">Break the wax seal to open 💌</p>
+      </div>
+    </div>
+
+    <!-- Letter Container (Appears after envelope opens) -->
+    <div id="proposal-letter" class="proposal-letter hidden">
+      <!-- Corner Flourishes -->
+      <div class="corner-flourish tl"></div>
+      <div class="corner-flourish tr"></div>
+      <div class="corner-flourish bl"></div>
+      <div class="corner-flourish br"></div>
+      
+      <div class="letter-header">
+        <h2 class="salutation">Dear <span class="recipient-name">Olivia</span>,</h2>
+      </div>
+      <div class="letter-body">
+        <p class="main-question" id="proposal-question">Do you love me?</p>
+      </div>
+      <div class="letter-actions">
+        <!-- Yes is prominent and cute -->
+        <button id="btn-love-yes" class="btn btn-yes font-playpen">
+          <span class="btn-text">YES! 💖</span>
+          <span class="btn-hearts-burst"></span>
+        </button>
+        <!-- No will run away when cursor gets close -->
+        <button id="btn-love-no" class="btn btn-no font-playpen">No 😢</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CELEBRATION CONTAINER (After Yes is clicked) -->
+  <div id="celebration-container" class="container hidden">
+    <canvas id="celebration-canvas"></canvas>
+    
+    <div class="celebration-card" id="celebration-card">
+      <div class="celebration-heart">❤️</div>
+      <h1 class="celebration-title">Hooray! 🎉</h1>
+      
+      <!-- Polaroid Love Card -->
+      <div class="polaroid-card">
+        <div class="polaroid-image-container" id="polaroid-image-container">
+          <div class="love-illustration">
+            <div class="css-heart-3d"></div>
+          </div>
+          <div class="sparkles-container">
+            <span class="sparkle s1">✨</span>
+            <span class="sparkle s2">💖</span>
+            <span class="sparkle s3">✨</span>
+          </div>
+        </div>
+        <div class="polaroid-caption">You & Me, Forever. 📸</div>
+      </div>
+      
+      <div class="celebration-letter">
+        <p class="love-message" id="celebration-message">I knew it! ❤️ I love you so much! Let's go grab some ice cream together!</p>
+        <p class="love-signature">With love,<br><strong class="sender-name">Liam</strong></p>
+      </div>
+      
+      <div class="date-planner">
+        <h3>📅 Let's Plan Our Date!</h3>
+        <p>Pick an activity & date for your celebration:</p>
+        
+        <div class="date-options" id="date-options">
+          <div class="date-option-card active" data-activity="🍣 Sushi Dinner">
+            <span class="date-icon">🍣</span>
+            <span class="date-label">Sushi Dinner</span>
+          </div>
+          <div class="date-option-card" data-activity="🎬 Movie Night">
+            <span class="date-icon">🎬</span>
+            <span class="date-label">Movie Night</span>
+          </div>
+          <div class="date-option-card" data-activity="☕ Coffee & Walk">
+            <span class="date-icon">☕</span>
+            <span class="date-label">Coffee Date</span>
+          </div>
+          <div class="date-option-card" data-activity="🎡 Theme Park">
+            <span class="date-icon">🎡</span>
+            <span class="date-label">Theme Park</span>
+          </div>
+          <div class="date-option-card" data-activity="🧺 Picnic in Park">
+            <span class="date-icon">🧺</span>
+            <span class="date-label">Sweet Picnic</span>
+          </div>
+        </div>
+
+        <div class="date-picker-group">
+          <label for="input-date-select">Choose Date:</label>
+          <input type="date" id="input-date-select" class="input-date-picker">
+        </div>
+
+        <button id="btn-reply-success" class="btn btn-primary btn-block">
+          <span>Copy Confirmation Message! 💍</span>
+        </button>
+        <a id="btn-reply-whatsapp" href="#" target="_blank" class="btn btn-whatsapp btn-block" style="margin-top: 12px; display: inline-flex;">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.45 0-2.88-.38-4.13-1.11l-.3-.18l-3.07.81l.82-2.99l-.2-.32a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m-3.8 5.27c-.2-.45-.42-.46-.61-.47c-.16-.01-.35-.01-.53-.01c-.19 0-.49.07-.75.35c-.26.27-1 .98-1 2.38c0 1.4 1.02 2.76 1.16 2.96c.14.19 2 3.05 4.85 4.28c.68.29 1.21.47 1.62.6c.68.22 1.3.19 1.79.11c.54-.08 1.66-.68 1.9-1.34c.24-.66.24-1.22.17-1.34c-.07-.12-.27-.19-.57-.34c-.3-.15-1.77-.87-2.04-.97c-.27-.1-.47-.15-.67.15c-.2.3-.77.97-.94 1.17c-.17.2-.35.22-.65.07c-.3-.15-1.27-.47-2.42-1.49c-.89-.8-1.49-1.78-1.67-2.08c-.18-.3-.02-.46.13-.61c.14-.13.3-.35.45-.53c.15-.17.2-.3.3-.49c.1-.2.05-.37-.02-.52c-.07-.15-.61-1.47-.84-2.02"/></svg>
+          <span>Accept via WhatsApp 💬</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Player (Optional background music toggle) -->
+  <audio id="love-music" loop src="https://assets.codepen.co/4358584/An+Hour+of+Lofi+for+Coding.mp3"></audio>
+  <button id="music-toggle" class="music-toggle hidden" aria-label="Toggle Music">
+    <svg class="music-on-icon icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55c-2.21 0-4 1.79-4 4s1.79 4 4 4s4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2z"/></svg>
+    <svg class="music-off-icon icon hidden" viewBox="0 0 24 24"><path fill="currentColor" d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55c-2.21 0-4 1.79-4 4s1.79 4 4 4s4-1.79 4-4v-1.73l5.73 5.73L21 19.73L4.27 3M12 7h4V3h-6v5.18l2 2V7z"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
